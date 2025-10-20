@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Elec2onex - Showcasing innovative projects in embedded systems, electronics, and AI solutions.">
+  <meta name="keywords" content="projects, embedded systems, electronics, AI, IoT, innovation">
+  <meta name="author" content="Elec2onex">
+  <title>Projects | Elec2onex</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.6);
+    }
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 2rem;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 600px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      animation: fadeIn 0.5s ease;
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+    }
+    .view-details-btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      margin-top: 0.5rem;
+      background-color: #4cc9f0;
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .view-details-btn:hover {
+      background-color: #0a2342;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="site-brand">
+      <a href="index.html" class="brand-link">
+        <img src="images/logo.png" alt="Elec2onex Logo" class="logo">
+      </a>
+      <div class="brand-text">
+        <h1>Elec<span class="two">2</span>onex</h1>
+        <p class="tagline">Contro Systemi: Precision Hardware, Intelligent Firmware</p>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section>
+      <h2>Our Projects</h2>
+ 
+      <div class="project-cards">
+      <!-- Project 1 -->
+      <article class="project-item">
+        <h3>Smart Automotive Control System</h3>
+        <img src="images/project-auto-control.png" alt="Smart Automotive Control System">
+        <p>Intelligent automotive control integrating embedded hardware and adaptive firmware for vehicle optimization.</p>
+        <a class="view-details-btn" data-modal="modal1">View Details</a>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-item">
+        <h3>IoT-Based Environmental Monitoring</h3>
+        <img src="images/IoT Environmental Monitoring System.png" alt="IoT Environmental Monitoring System">
+        <p>Scalable IoT solution for real-time environmental data collection and analytics with edge AI capabilities.</p>
+        <a class="view-details-btn" data-modal="modal2">View Details</a>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-item">
+        <h3>Precision PCB Design</h3>
+        <img src="images/project-pcb-medical.png" alt="Precision PCB Design">
+        <p>Engineered advanced printed circuit boards with high reliability for medical and industrial applications.</p>
+        <a class="view-details-btn" data-modal="modal3">View Details</a>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- Modals for Project Details -->
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h3>Smart Automotive Control System</h3>
+      <p>This project integrates embedded sensors, microcontrollers, and adaptive firmware to optimize vehicle performance, improve safety, and enable predictive maintenance.</p>
+    </div>
+  </div>
+
+  <div id="modal2" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h3>IoT-Based Environmental Monitoring</h3>
+      <p>This project collects real-time environmental data such as temperature, humidity, and air quality using IoT sensors, and processes data with edge AI for analytics and alerts.</p>
+    </div>
+  </div>
+
+  <div id="modal3" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h3>Precision PCB Design</h3>
+      <p>Design and development of high-reliability PCBs for medical and industrial applications, featuring multi-layer routing, EMI considerations, and advanced fabrication techniques.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; <span id="current-year">2025</span> Elec2onex. All rights reserved.</p>
+      <nav class="footer-nav">
+        <a href="privacy.html">Privacy Policy</a> | 
+        <a href="terms.html">Terms of Service</a> | 
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Modal functionality
+    const modalButtons = document.querySelectorAll('.view-details-btn');
+    const modals = document.querySelectorAll('.modal');
+    const closeBtns = document.querySelectorAll('.close-btn');
+
+    modalButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const modalId = btn.getAttribute('data-modal');
+        document.getElementById(modalId).style.display = 'block';
+      });
+    });
+
+    closeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.parentElement.style.display = 'none';
+      });
+    });
+
+    window.addEventListener('click', (e) => {
+      modals.forEach(modal => {
+        if (e.target == modal) {
+          modal.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

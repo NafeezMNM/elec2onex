@@ -1,0 +1,502 @@
+/* =========================================
+   Elec2onex Website Stylesheet
+   Theme: Tech & Professional
+   Author: Elec2onex
+   ========================================= */
+
+/* ---------- CSS Variables for Branding ---------- */
+:root {
+  --primary-color: #0a2342;
+  --secondary-color: #4cc9f0;
+  --accent-color: #a8c0ff;
+  --text-color: #1e2a35;
+  --paragraph-color: #333;
+  --background-color: #f5f7fa;
+  --white: #ffffff;
+  --shadow-light: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-medium: 0 4px 16px rgba(0,0,0,0.12);
+  --border-radius: 12px;
+  --max-width: 1200px;
+  --transition-speed: 0.3s;
+}
+
+/* ---------- Global Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* ---------- Header ---------- */
+header {
+  background: var(--primary-color);
+  color: var(--white);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow-light);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  transition: transform var(--transition-speed) ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.brand-text h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--white);
+}
+
+.brand-text .two {
+  color: #4cc9f0; /* Keep logo color for "2" */
+  font-weight: 900;
+}
+
+.tagline {
+  font-size: 0.85rem;
+  color: var(--accent-color);
+  margin-top: 0.25rem;
+}
+
+/* ---------- Navigation ---------- */
+nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 0.75rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 5px;
+  transition: color var(--transition-speed), border-bottom var(--transition-speed);
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--secondary-color);
+  border-bottom: 2px solid var(--secondary-color);
+}
+
+/* ---------- Main Content ---------- */
+main {
+  padding: 2rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+section {
+  margin-bottom: 2.5rem;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  padding: 1.5rem;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+section:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+  border-left: 5px solid var(--secondary-color);
+  padding-left: 0.75rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+  color: var(--primary-color);
+}
+
+/* ---------- Paragraphs & Links ---------- */
+p {
+  margin-bottom: 1rem;
+  color: var(--paragraph-color);
+}
+
+a {
+  color: #0a66c2;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  text-align: center;
+  padding: 4rem 2rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 2rem;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero .cta-btn {
+  display: inline-block;
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.hero .cta-btn:hover {
+  background: #3bb5db;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Services Section ---------- */
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-item {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* ---------- Projects Section ---------- */
+.project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-item {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.project-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.project-item img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  display: block;
+  object-fit: cover;
+}
+
+/* ---------- Statistics Section ---------- */
+.stats-grid {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.stat h3 {
+  font-size: 2rem;
+  color: var(--secondary-color);
+}
+
+.stat p {
+  font-weight: 500;
+}
+
+/* ---------- Call-to-Action Section ---------- */
+.cta-section {
+  text-align: center;
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  padding: 3rem 1rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 2rem;
+}
+
+.cta-section .cta-btn {
+  background: var(--primary-color);
+  color: var(--secondary-color);
+}
+
+.cta-section .cta-btn:hover {
+  background: #333c55;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Contact Section ---------- */
+.contact-section a {
+  color: #0a66c2;
+  font-weight: 500;
+}
+
+.contact-section strong {
+  color: var(--primary-color);
+}
+
+/* ---------- Contact Cards Layout ---------- */
+.contact-cards {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+  justify-content: center;
+  text-align: center;
+}
+
+.contact-item {
+  background: var(--white);
+  padding: 1.2rem 1rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  flex: 1 1 200px;
+  max-width: 250px;
+}
+
+.contact-item h3 {
+  color: var(--secondary-color);
+  margin-bottom: 0.5rem;
+}
+
+/* Contact form styles */
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form label {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.contact-form button {
+  width: fit-content;
+  align-self: flex-start;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--primary-color);
+  color: #dbe3ee;
+  text-align: center;
+  padding: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.footer-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.footer-nav a {
+  color: var(--secondary-color);
+  margin: 0 0.5rem;
+  text-decoration: none;
+  transition: opacity var(--transition-speed);
+}
+
+.footer-nav a:hover {
+  opacity: 0.7;
+}
+
+/* ---------- Call-to-Action Buttons ---------- */
+.cta-button {
+  display: inline-block;
+  background: var(--secondary-color);
+  color: var(--white);
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background var(--transition-speed), transform var(--transition-speed);
+}
+
+.cta-button:hover {
+  background: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 1024px) {
+  main {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    margin-top: 0.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  nav a {
+    margin: 0.3rem 0;
+  }
+
+  .brand-text h1 {
+    font-size: 1.4rem;
+  }
+
+  .logo {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .brand-text h1 {
+    font-size: 1.2rem;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  section {
+    padding: 1rem;
+  }
+
+  footer {
+    font-size: 0.85rem;
+  }
+
+  .hero h2 {
+    font-size: 1.4rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .cta-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .stats-grid {
+    flex-direction: column;
+  }
+}
+
+/* ---------- Animations ---------- */
+h1, h2, h3 {
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Contact Card Email Overflow Fix ---------- */
+.contact-item p {
+  word-wrap: break-word;       /* Ensures long words or emails wrap */
+  overflow-wrap: break-word;
+  color: var(--paragraph-color);
+}
+
+.contact-item a {
+  word-break: break-all;       /* Forces email link to wrap inside the box */
+  color: #0a66c2;
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+
+.contact-item p a {
+  display: inline-block;
+  margin-right: 0.5rem; /* space between numbers */
+  word-break: break-word; /* ensures long text wraps neatly */
+}
+
+/* =========================================
+   End of Elec2onex Website Stylesheet
+   ========================================= */
